@@ -1,0 +1,14 @@
+.DS_Store
+*.swp
+*.tmp
+*.log
+*.tar.gz
+*.zip
+*.gcode
+*.gcode.3mf
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
