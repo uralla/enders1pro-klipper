@@ -1,0 +1,9 @@
+# Первичный аудит printer.cfg — 2026-12-04
+
+Получен текст printer.cfg от владельца; include fluidd.cfg и mainsail.cfg пока не получены, версия Klipper неизвестна. Изменений на принтере нет.
+
+Факты: сопло 0.4, филамент 1.75, rotation_distance E 7.5, XY 40, Z 8; max_velocity 300, max_accel 3500, max_z_velocity 10, max_z_accel 500, SCV 5; PA 0.02, smooth_time 0.02; input shaper 2hump_ei X69.6 Y46.6; firmware retract 1 мм 25/25 мм/с; hotend max245, bed max85, CPU max60, MCU sensor present. PID hotend 21.761/1.261/93.844, bed 68.385/1.093/1069.370. Probe offsets -32/-41, Z offset 3.270, samples 1; safe_z_home 250,230; mesh 15,15 to 220,185, 6x6, speed500, fade 1–3, tension .2, pps3. Saved mesh min -0.1825 max 0.0975, range .28 mm.
+
+Замечания: max_extrude_cross_section 50 против default 0.64 для сопла .4 — ослабленная защита, не лимит мм³/с; выяснить причину, проверить purge G-code перед возвратом. Дубли exclude_object и потенциально конфликтующие include/macros; проверить PAUSE/RESUME состояние M82/M83 (G91 не гарантирует относительный E при M82), автоматический RESUME при вставке, CPU max60, загрузку default mesh (с 2023 не автоматически), home probe near 218,189, mesh speed выше max_velocity, короткий fade, одиночные измерения, область mesh и реальные пределы стола. Не менять PID, shaper, rotation_distance и пределы температур без проверки. Уточнить историю калибровок и температурные ограничения. MCU telemetry уже имеется для будущего контроля питания.
+
+Следующий шаг: Orca File > Export > Export Preset Bundle > Printer config bundle (.orca_printer); также исходный .3mf проблемного массива и G-code, версия Orca. Получить оба include и версию Klipper. Проверить стартовый G-code, firmware retract, PA, M220/M221, загрузку mesh. Ссылки: https://www.klipper3d.org/Config_Reference.html ; https://www.klipper3d.org/Bed_Mesh.html ; https://github.com/OrcaSlicer/OrcaSlicer/wiki/import_export .
